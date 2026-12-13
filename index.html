@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las Picols | Sushis Dulces Artesanales</title>
+
+  <!-- Favicon oficial de Las Picols -->
+  <link rel="icon" type="image/jpeg" href="logopicols.jpeg" />
+
+  <!-- Google Fonts (Fredoka y Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Iconos de Font Awesome para redes sociales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Hoja de estilos CSS externa -->
+  <link rel="stylesheet" href="Las picols.css" />
+</head>
+<body>
+
+  <!-- ================= BARRA DE NAVEGACIÓN PRINCIPAL ================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="brand" onclick="mostrarSeccion('inicio')">
+        <img src="logopicols.jpeg" alt="Logo Las Picols" class="brand-logo" />
+        <span>Las Picols</span>
+      </a>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-target="inicio" onclick="mostrarSeccion('inicio')">Inicio</button>
+        <button class="nav-btn" data-target="oreo" onclick="mostrarSeccion('oreo')">Oreo Crunch</button>
+        <button class="nav-btn" data-target="frutal" onclick="mostrarSeccion('frutal')">Frutal Glow</button>
+        <button class="nav-btn" data-target="arma" onclick="mostrarSeccion('arma')">Arma tu Picol</button>
+        <button class="nav-btn" data-target="mundo" onclick="mostrarSeccion('mundo')">Mundo Picols</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= PÁGINA PRINCIPAL (INICIO) ================= -->
+  <main id="inicio" class="pagina activa">
+
+    <!-- Hero con animación dinámica de colores -->
+    <section class="hero-animado">
+      <div class="hero-content">
+        <img src="logopicols.jpeg" alt="Las Picols Oficial" class="hero-logo" />
+        <h1>¡Bienvenidos a Las Picols!</h1>
+        <p>Sushis dulces artesanales hechos con cariño por dos hermanos. Crujientes, cremosos y llenos de sabor en cada rollito.</p>
+
+        <!-- Reproductor de Audio obligatorio en la página principal -->
+        <div class="audio-box">
+          <p><i class="fa-solid fa-music"></i> Música ambiental de Las Picols:</p>
+          <audio controls loop>
+            <source src="musica.mp3" type="audio/mpeg" />
+            Tu navegador no soporta el elemento de audio.
+          </audio>
+        </div>
+
+        <a href="#secciones-principales" class="btn-principal">Explorar los 4 Sabores</a>
+      </div>
+    </section>
+
+    <!-- 4 Secciones Principales -->
+    <section id="secciones-principales" class="contenedor">
+      <!-- GIF Mascota de la Página Principal -->
+      <div class="gif-inicio-box">
+        <img src="Gato3.gif" alt="Gatito Las Picols" class="gif-mascota" />
+      </div>
+
+      <h2 class="titulo-seccion">Nuestras 4 Experiencias Dulces</h2>
+      <p class="subtitulo-seccion">Haz clic en cualquier tarjeta para descubrir recetas, galerías de fotos y videos.</p>
+
+      <div class="grid-tarjetas">
+        <!-- Sección 1 -->
+        <article class="tarjeta" onclick="mostrarSeccion('oreo')">
+          <img src="sushi-de-oreo.jpg" alt="Sushi de Oreo Crunch" />
+          <div class="tarjeta-body">
+            <h3>1. Oreo Crunch</h3>
+            <p>El favorito de todos: galleta Oreo triturada, relleno cremoso y topping irresistible.</p>
+            <span class="btn-tarjeta">Ver página &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Sección 2 -->
+        <article class="tarjeta" onclick="mostrarSeccion('frutal')">
+          <img src="frutasvarias.webp" alt="Sushi Frutal Glow" />
+          <div class="tarjeta-body">
+            <h3>2. Frutal Glow</h3>
+            <p>Frescura dulce con frutas de temporada, queso crema suave y salsas artesanales.</p>
+            <span class="btn-tarjeta">Ver página &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Sección 3 -->
+        <article class="tarjeta" onclick="mostrarSeccion('arma')">
+          <img src="pico3.jpeg" alt="Arma tu Picol" />
+          <div class="tarjeta-body">
+            <h3>3. Arma tu Picol</h3>
+            <p>Combina tu base, relleno, cobertura y jarabe para crear tu rollo dulce ideal.</p>
+            <span class="btn-tarjeta">Ver página &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Sección 4 -->
+        <article class="tarjeta" onclick="mostrarSeccion('mundo')">
+          <img src="pico2.jpeg" alt="Mundo Picols" />
+          <div class="tarjeta-body">
+            <h3>4. Mundo Picols</h3>
+            <p>Conoce la historia de nuestro emprendimiento familiar, videos y galería completa.</p>
+            <span class="btn-tarjeta">Ver página &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Botón interactivo con explosión de confeti -->
+        <button type="button" class="btn-confeti" onclick="confetiYContacto(event)">
+          🎉 ¡Haz tu pedido o contáctanos!
+        </button>
+
+
+    <!-- Barra de Redes Sociales, Ubicación (izq. de WhatsApp) e Info/Contacto (der. de TikTok) -->
+    <section class="redes-seccion">
+      <div class="contenedor">
+        <h2>¡Conéctate con Las Picols!</h2>
+        <p>Visítanos, síguenos en redes o haz clic en el botón de abajo para escribirnos (i).</p>
+
+        <div class="iconos-redes">
+          <!-- 1. Ubicación a la IZQUIERDA de WhatsApp -->
+          <a href="https://maps.app.goo.gl/Z9mfE4nSi5UNUPb99" target="_blank" class="icono-red ubicacion" title="Ubicación de Las Picols">
+            <i class="fa-solid fa-location-dot"></i>
+          </a>
+
+          <!-- 2. WhatsApp -->
+          <a href="https://wa.me/525632889241" target="_blank" class="icono-red whatsapp" title="WhatsApp: +52 56 3288 9241">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+
+          <!-- 3. Instagram -->
+          <a href="https://www.instagram.com/laspicols_of?knvt=MWxzZ21kanF6OTRkcA==" target="_blank" class="icono-red instagram" title="Instagram Las Picols">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <!-- 4. Facebook -->
+          <a href="https://www.facebook.com/share/1DvpphwvE6/?mibextid=wwXIfr" target="_blank" class="icono-red facebook" title="Facebook Las Picols">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+
+          <!-- 5. Gmail -->
+          <a href="mailto:picola020221@gmail.com" class="icono-red gmail" title="Correo: picola020221@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+
+          <!-- 6. TikTok -->
+          <a href="https://www.tiktok.com/@laspicols?_r=1&_t=ZS-9CAreEBwRf7" target="_blank" class="icono-red tiktok" title="TikTok Las Picols">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+
+          <!-- 7. Ícono de Información (i) a la DERECHA de TikTok que lanza confeti y abre el Formulario -->
+          <button type="button" class="icono-red info" title="Formulario de Contacto" onclick="confetiYContacto(event)">
+            <i class="fa-solid fa-info"></i>
+          </button>
+        </div>
+
+        
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PÁGINA SECUNDARIA 1: OREO CRUNCH ================= -->
+  <section id="oreo" class="pagina secundaria">
+    <div class="confeti-contenedor" aria-hidden="true"></div>
+
+    <div class="banner-degradado degradado-oreo">
+      <h1>Oreo Crunch</h1>
+      <p>El sushi dulce más pedido de Las Picols: cremoso por dentro y súper crujiente por fuera.</p>
+
+      <!-- Submenú interno -->
+      <nav class="submenu" id="submenu-oreo">
+        <a href="#oreo-info">Ingredientes</a>
+        <a href="#oreo-galeria">Galería (5+ fotos)</a>
+        <a href="#oreo-videos">Videos</a>
+        <button class="btn-retorno" onclick="mostrarSeccion('inicio')">&larr; Volver al Inicio</button>
+      </nav>
+    </div>
+
+    <div class="contenedor">
+      <div id="oreo-info" class="bloque-texto contenido-con-gif">
+        <div class="texto-lado">
+          <h2>¿Qué hace especial al Oreo Crunch?</h2>
+          <p>Preparamos cada rollo al momento combinando galleta Oreo molida con un centro suave de crema dulce, bañado en chocolate y toppings seleccionados. Es perfecto para compartir en fiestas, antojos de media tarde o regalar.</p>
+        </div>
+        <img src="Gatito.gif" alt="Gatito Oreo Crunch" class="gif-mascota" />
+      </div>
+
+      <!-- Galería con tus imágenes reales -->
+      <div id="oreo-galeria" class="bloque-galeria">
+        <h2>Nuestro sushi de oreo y sus ingredientes</h2>
+        <div class="galeria-grid">
+          <img src="sushioreo.jpeg" alt="Sushi de Oreo" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-confeti" onclick="confetiYContacto(event)">
+  🎉 ¡Haz tu pedido o contáctanos!
+</button>
+
+      <!-- Videos: 1 video local (IA / propio) + 1 video de YouTube -->
+      <div id="oreo-videos" class="bloque-videos">
+        <h2>Videos Especiales</h2>
+        <div class="videos-grid">
+          <div class="video-card">
+            <h3>Video de Las Picols (IA / Promocional)</h3>
+            <video controls>
+              <source src="WhatsApp Video 2026-12-12 at 15.15.50.mp4" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          </div>
+          <div class="video-card">
+            <h3>Inspiración en YouTube: Sushi Dulce de Oreo</h3>
+            <iframe
+              src="https://www.youtube.com/embed/tcXzMqn5Ofo"
+              title="Video de YouTube Sushi Dulce"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enlaces de retorno -->
+      <div class="retornos-footer">
+        <a href="#submenu-oreo" class="btn-secundario">&uarr; Ir al Submenú</a>
+        <button class="btn-principal" onclick="mostrarSeccion('inicio')">&larr; Regresar a la Página Principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PÁGINA SECUNDARIA 2: FRUTAL GLOW ================= -->
+  <section id="frutal" class="pagina secundaria">
+    <div class="confeti-contenedor" aria-hidden="true"></div>
+
+    <div class="banner-degradado degradado-frutal">
+      <h1>Frutal Glow</h1>
+      <p>Colores vibrantes, fruta fresca y el equilibrio perfecto entre lo dulce y lo refrescante.</p>
+
+      <nav class="submenu" id="submenu-frutal">
+        <a href="#frutal-info">Sabores</a>
+        <a href="#frutal-galeria">Galería</a>
+        <a href="#frutal-videos">Videos</a>
+        <button class="btn-retorno" onclick="mostrarSeccion('inicio')">&larr; Volver al Inicio</button>
+      </nav>
+    </div>
+
+    <div class="contenedor">
+      <div id="frutal-info" class="bloque-texto contenido-con-gif">
+        <div class="texto-lado">
+          <h2>Frescura en cada bocado</h2>
+          <p>Nuestra línea Frutal Glow combina fresa, plátano, kiwi y mango con cremas suaves y un toque de lechera o chocolate blanco. Ideal si buscas un postre ligero, colorido y diferente.</p>
+        </div>
+        <img src="Gatito4.gif" alt="Gatito Frutal Glow" class="gif-mascota" />
+      </div>
+
+      <div id="frutal-galeria" class="bloque-galeria">
+        <h2>Galería Frutal!</h2>
+        <div class="galeria-grid">
+          <img src="platano.jpg" alt="Rollos dulces 1" />
+          <img src="uva.jpg" alt="Rollos dulces 2" />
+          <img src="fresa.jpg" alt="Rollos dulces 3" />
+          <img src="manzana.jpg" alt="Rollos dulces 4" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-confeti" onclick="confetiYContacto(event)">
+  🎉 ¡Haz tu pedido o contáctanos!
+</button>
+
+
+      <div id="frutal-videos" class="bloque-videos">
+        <h2>Videos Frutal Glow</h2>
+        <div class="videos-grid">
+          <div class="video-card">
+            <h3>Video Promocional Las Picols</h3>
+            <video controls>
+              <source src="WhatsApp Video 2026-12-12 at 15.15.50.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-card">
+            <h3>Video de YouTube: Postres Frutales</h3>
+            <iframe
+              src="https://www.youtube.com/embed/tcXzMqn5Ofo"
+              title="Video YouTube Sushi Dulce"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="retornos-footer">
+        <a href="#submenu-frutal" class="btn-secundario">&uarr; Ir al Submenú</a>
+        <button class="btn-principal" onclick="mostrarSeccion('inicio')">&larr; Regresar a la Página Principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PÁGINA SECUNDARIA 3: ARMA TU PICOL ================= -->
+  <section id="arma" class="pagina secundaria">
+    <div class="confeti-contenedor" aria-hidden="true"></div>
+
+    <div class="banner-degradado degradado-arma">
+      <h1>Arma tu Picol</h1>
+      <p>Tú decides los ingredientes: crea tu propia combinación y pídela por WhatsApp.</p>
+
+      <nav class="submenu" id="submenu-arma">
+        <a href="#arma-pasos">Pasos</a>
+        <a href="#arma-galeria">Inspiración</a>
+        <a href="#arma-videos">Videos</a>
+        <button class="btn-retorno" onclick="mostrarSeccion('inicio')">&larr; Volver al Inicio</button>
+      </nav>
+    </div>
+
+    <div class="contenedor">
+      <div id="arma-pasos" class="bloque-texto contenido-con-gif">
+        <div class="texto-lado">
+          <h2>3 Pasos para tu Rollo Perfecto</h2>
+          <ol class="lista-pasos">
+            <li><strong>Elige tu base:</strong> Galleta Oreo, crepa dulce, arroz con leche caramelizado o pan esponjoso.</li>
+            <li><strong>Escoge tu relleno:</strong> Queso crema, Nutella, cajeta, fresa fresca o plátano.</li>
+            <li><strong>Agrega tus toppings:</strong> Chispas de colores, Mazapán, Hershey's, nuez o lunetas.</li>
+          </ol>
+        </div>
+        <img src="Gatito2.gif" alt="Gatito Arma tu Picol" class="gif-mascota" />
+      </div>
+
+      <div id="arma-galeria" class="bloque-galeria">
+        <h2>Combinaciones deliciosas!</h2>
+        <div class="galeria-grid">
+          <img src="galletaoreo.jpg" alt="Combinación 1" />
+          <img src="galletaemperador.jpg" alt="Combinación 2" />
+          <img src="gansito.webp" alt="Combinación 3" />
+          <img src="kinderdelice.jpg" alt="Combinación 4" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-confeti" onclick="confetiYContacto(event)">
+  🎉 ¡Haz tu pedido o contáctanos!
+</button>
+
+
+      <div id="arma-videos" class="bloque-videos">
+        <h2>Mira cómo los preparamos</h2>
+        <div class="videos-grid">
+          <div class="video-card">
+            <h3>Video Las Picols</h3>
+            <video controls>
+              <source src="WhatsApp Video 2026-12-12 at 15.15.50.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-card">
+            <h3>Receta en YouTube</h3>
+            <iframe
+              src="https://www.youtube.com/embed/tcXzMqn5Ofo"
+              title="Video YouTube"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="retornos-footer">
+        <a href="#submenu-arma" class="btn-secundario">&uarr; Ir al Submenú</a>
+        <button class="btn-principal" onclick="mostrarSeccion('inicio')">&larr; Regresar a la Página Principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PÁGINA SECUNDARIA 4: MUNDO PICOLS ================= -->
+  <section id="mundo" class="pagina secundaria">
+    <div class="confeti-contenedor" aria-hidden="true"></div>
+
+    <div class="banner-degradado degradado-mundo">
+      <h1>Mundo Picols</h1>
+      <p>Un proyecto hecho entre hermanos con pasión por los postres creativos.</p>
+
+      <nav class="submenu" id="submenu-mundo">
+        <a href="#mundo-historia">Nuestra Historia</a>
+        <a href="#mundo-galeria">Galería Completa</a>
+        <a href="#mundo-videos">Videos</a>
+        <button class="btn-retorno" onclick="mostrarSeccion('inicio')">&larr; Volver al Inicio</button>
+      </nav>
+    </div>
+
+    <div class="contenedor">
+      <div id="mundo-historia" class="bloque-texto contenido-con-gif">
+        <div class="texto-lado">
+          <h2>¿Quiénes somos?</h2>
+          <p><strong>Las Picols</strong> nació de la idea de dos hermanos por transformar el concepto tradicional del sushi en un postre único, divertido y accesible. Cada charola está preparada con higiene, ingredientes frescos y el toque especial de la casa.</p>
+        </div>
+        <img src="Gato5.gif" alt="Gatito Mundo Picols" class="gif-mascota" />
+      </div>
+
+      <div id="mundo-galeria" class="bloque-galeria">
+        <h2>Nuestra Galería Oficial</h2>
+        <div class="galeria-grid">
+          <img src="pico1.jpeg" alt="pico1" />
+          <img src="pico2.jpeg" alt="Sushi Oreo" />
+          <img src="pico3.jpeg" alt="Foto 1" />
+          <img src="pico4.jpeg" alt="Foto 2" />
+          <img src="pico5.jpeg" alt="Foto 3" />
+          <img src="pico6.jpeg" alt="Foto 4" />
+          <img src="pico7.jpeg" alt="Foto 5" />
+          <img src="pico8.jpeg" alt="Foto 6" />
+        </div>
+      </div>
+
+      <div id="mundo-videos" class="bloque-videos">
+        <h2>Videos de la Comunidad</h2>
+        <div class="videos-grid">
+          <div class="video-card">
+            <h3>Video de Las Picols</h3>
+            <video controls>
+              <source src="WhatsApp Video 2026-12-12 at 15.15.50.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-card">
+            <h3>Video de YouTube</h3>
+            <iframe
+              src="https://www.youtube.com/embed/tcXzMqn5Ofo"
+              title="Video YouTube"
+              frameborder="0"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="retornos-footer">
+        <a href="#submenu-mundo" class="btn-secundario">&uarr; Ir al Submenú</a>
+        <button class="btn-principal" onclick="mostrarSeccion('inicio')">&larr; Regresar a la Página Principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODAL DEL FORMULARIO DE CONTACTO ================= -->
+  <div id="modal-contacto" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-contacto">
+    <div class="modal-contenido">
+      <button class="cerrar-modal" onclick="cerrarModalContacto()" aria-label="Cerrar">&times;</button>
+      <h2 id="titulo-contacto">Contáctanos — Las Picols</h2>
+      <p>¿Tienes un pedido especial o alguna duda? Escríbenos aquí:</p>
+
+      <form id="form-contacto" onsubmit="enviarFormulario(event)">
+        <label for="nombre">Tu nombre:</label>
+        <input type="text" id="nombre" required placeholder="Ej. Ana López" />
+
+        <label for="correo">Tu correo electrónico:</label>
+        <input type="email" id="correo" required placeholder="ejemplo@correo.com" />
+
+        <label for="mensaje">Tu pedido o mensaje:</label>
+        <textarea id="mensaje" rows="4" required placeholder="Cuéntanos qué sabores de sushi dulce te gustaría probar..."></textarea>
+
+        <button type="submit" class="btn-principal">Enviar Mensaje</button>
+      </form>
+      <p id="mensaje-exito" class="mensaje-exito"></p>
+    </div>
+  </div>
+
+  <!-- ================= PIE DE PÁGINA (INFORMACIÓN PERSONAL OBLIGATORIA) ================= -->
+  <footer class="footer">
+    <div class="contenedor footer-info">
+      <p><strong>Proyecto Final — Las Picols (Sushis Dulces)</strong></p>
+      <p>Elaborado por: <strong>ANGEL IVAN ZAPATA GARCIA</strong></p>
+      <p>Correo institucional: <a href="mailto:angel.zapata@estudiantes.uacm.edu.mx">angel.zapata@estudiantes.uacm.edu.mx</a></p>
+      <p>Contacto del negocio: <a href="mailto:picola020221@gmail.com">picola020221@gmail.com</a> | WhatsApp: +52 56 3288 9241</p>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT PARA NAVEGACIÓN, CONFETI Y MODAL ================= -->
+  <script>
+    function mostrarSeccion(id) {
+      document.querySelectorAll('.pagina').forEach(p => p.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === id);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const paginaActual = document.getElementById(id);
+      const contenedorConfeti = paginaActual.querySelector('.confeti-contenedor');
+      if (contenedorConfeti && contenedorConfeti.children.length === 0) {
+        generarConfeti(contenedorConfeti);
+      }
+    }
+
+    function generarConfeti(contenedor) {
+      const colores = ['#ff5e9c', '#ffbe0b', '#8338ec', '#3a86ff', '#06d6a0', '#ff006e'];
+      for (let i = 0; i < 35; i++) {
+        const pieza = document.createElement('span');
+        pieza.className = 'confeti';
+        pieza.style.left = Math.random() * 100 + '%';
+        pieza.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+        pieza.style.animationDuration = (3 + Math.random() * 4) + 's';
+        pieza.style.animationDelay = (Math.random() * 4) + 's';
+        contenedor.appendChild(pieza);
+      }
+    }
+
+    function abrirModalContacto() {
+      document.getElementById('modal-contacto').classList.add('abierto');
+    }
+
+    function cerrarModalContacto() {
+      document.getElementById('modal-contacto').classList.remove('abierto');
+    }
+
+    // Explosión de confeti al hacer clic y luego abrir el formulario de contacto
+    function confetiYContacto(evento) {
+      const colores = ['#ff4d8d', '#ffbe0b', '#7b2cbf', '#3a86ff', '#06d6a0', '#ff006e'];
+      const x = evento.clientX;
+      const y = evento.clientY;
+
+      for (let i = 0; i < 40; i++) {
+        const pieza = document.createElement('span');
+        pieza.className = 'confeti-explosion';
+        pieza.style.left = x + 'px';
+        pieza.style.top = y + 'px';
+        pieza.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+
+        const angulo = Math.random() * Math.PI * 2;
+        const distancia = 60 + Math.random() * 140;
+        pieza.style.setProperty('--dx', Math.cos(angulo) * distancia + 'px');
+        pieza.style.setProperty('--dy', Math.sin(angulo) * distancia + 'px');
+
+        document.body.appendChild(pieza);
+        setTimeout(() => pieza.remove(), 900);
+      }
+
+      setTimeout(() => {
+        abrirModalContacto();
+      }, 500);
+    }
+
+    function enviarFormulario(e) {
+  e.preventDefault();
+  const nombre = document.getElementById('nombre').value;
+  const correo = document.getElementById('correo').value;
+  const mensaje = document.getElementById('mensaje').value;
+
+  const texto = `¡Hola Las Picols! Soy ${nombre} (${correo}). Mi pedido o duda es: ${mensaje}`;
+  const url = `https://wa.me/525632889241?text=${encodeURIComponent(texto)}`;
+
+  window.open(url, '_blank');
+
+  document.getElementById('mensaje-exito').textContent =
+    `¡Listo, ${nombre}! Se abrió WhatsApp con tu mensaje preparado.`;
+  document.getElementById('form-contacto').reset();
+}
+  </script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+:root {
+  --rosa: #ff4d8d;
+  --morado: #7b2cbf;
+  --crema: #b0ebfe;
+  --oscuro: #2b193d;
+  --blanco: #ffffff;
+  --sombra: 0 10px 25px rgba(43, 25, 61, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--crema);
+  color: var(--oscuro);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ============================================================
+   BARRA DE NAVEGACIÓN PRINCIPAL
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(147, 220, 233, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--rosa);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--rosa);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--oscuro);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--rosa);
+  color: var(--blanco);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   CONTROL DE PÁGINAS (PRINCIPAL Y SECUNDARIAS)
+   ============================================================ */
+.pagina {
+  display: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.pagina.activa {
+  display: block;
+}
+
+/* ============================================================
+   HERO CON ANIMACIÓN DINÁMICA DE COLORES (REQUISITO 5)
+   ============================================================ */
+.hero-animado {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--blanco);
+  background: linear-gradient(120deg, #4fc2e6, #6d5bf9, #9d4edd, #3a86ff);
+  background-size: 300% 300%;
+  animation: cambioColores 10s ease infinite;
+}
+
+@keyframes cambioColores {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-logo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--blanco);
+  box-shadow: var(--sombra);
+  margin-bottom: 1rem;
+  transition: transform 0.4s ease;
+}
+
+.hero-logo:hover {
+  transform: scale(1.08) rotate(4deg);
+}
+
+.hero-animado h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin-bottom: 0.8rem;
+}
+
+.audio-box {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 1rem 1.5rem;
+  border-radius: 18px;
+  margin: 1.5rem auto;
+  max-width: 420px;
+}
+
+.audio-box p {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.audio-box audio {
+  width: 100%;
+}
+
+/* ============================================================
+   BOTONES CON TRANSICIONES Y EFECTO :HOVER
+   ============================================================ */
+.btn-principal,
+.btn-secundario {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.btn-principal {
+  background: var(--blanco);
+  color: var(--rosa);
+  box-shadow: var(--sombra);
+}
+
+.btn-principal:hover {
+  background: var(--oscuro);
+  color: var(--blanco);
+  transform: translateY(-3px);
+}
+
+.btn-secundario {
+  background: var(--morado);
+  color: var(--blanco);
+}
+
+.btn-secundario:hover {
+  background: var(--rosa);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   GIFS MASCOTAS (SIEMPRE ACTIVOS Y FUERA DE GALERÍA)
+   ============================================================ */
+.gif-inicio-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.contenido-con-gif {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.texto-lado {
+  flex: 1 1 300px;
+}
+
+.gif-mascota {
+  width: 175px;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 4px solid var(--blanco);
+  box-shadow: var(--sombra);
+  transition: transform 0.35s ease;
+}
+
+.gif-mascota:hover {
+  transform: scale(1.07) rotate(-2deg);
+}
+
+/* ============================================================
+   TARJETAS DE LAS 4 SECCIONES PRINCIPALES
+   ============================================================ */
+.titulo-seccion {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--morado);
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo-seccion {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #5c4b70;
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+}
+
+.tarjeta {
+  background: #f3e8ff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 35px rgba(123, 44, 191, 0.2);
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tarjeta:hover img {
+  transform: scale(1.06);
+}
+
+.tarjeta-body {
+  padding: 1.4rem;
+}
+
+.tarjeta-body h3 {
+  color: var(--rosa);
+  margin-bottom: 0.5rem;
+}
+
+.btn-tarjeta {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--morado);
+}
+
+/* ============================================================
+   REDES SOCIALES, UBICACIÓN E ÍCONO DE CONTACTO (i)
+   ============================================================ */
+.redes-seccion {
+  background: linear-gradient(135deg, #ffe5f1, #f3e8ff);
+  text-align: center;
+}
+
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin-top: 1.8rem;
+}
+
+.icono-red {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--blanco);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.icono-red:hover {
+  transform: translateY(-6px) scale(1.1);
+  filter: brightness(1.1);
+}
+
+.ubicacion { background: #e63946; }
+.whatsapp  { background: #25d366; }
+.instagram { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+.facebook  { background: #1877f2; }
+.gmail     { background: #ea4335; }
+.tiktok    { background: #111111; }
+.info      { background: #3a86ff; }
+
+/* ============================================================
+   BOTÓN CON EXPLOSIÓN DE CONFETI
+   ============================================================ */
+.btn-confeti {
+  display: block;
+  margin: 2rem auto;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ff4d8d, #7b2cbf);
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(123, 44, 191, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-confeti:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(255, 77, 141, 0.4);
+}
+
+.confeti-explosion {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: explotarConfeti 0.85s ease-out forwards;
+}
+
+@keyframes explotarConfeti {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   PÁGINAS SECUNDARIAS: DEGRADADOS LINEALES Y SUBMENÚ
+   ============================================================ */
+.banner-degradado {
+  text-align: center;
+  color: var(--blanco);
+  padding: 4rem 1.5rem 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.degradado-oreo   { background: linear-gradient(135deg, #2b193d, #7b2cbf, #ff4d8d); }
+.degradado-frutal { background: linear-gradient(135deg, #ff5e9c, #ff9e00, #ffd166); }
+.degradado-arma   { background: linear-gradient(135deg, #3a86ff, #8338ec, #ff006e); }
+.degradado-mundo  { background: linear-gradient(135deg, #06d6a0, #118ab2, #7b2cbf); }
+
+.submenu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.submenu a,
+.btn-retorno {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--blanco);
+  text-decoration: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.submenu a:hover,
+.btn-retorno:hover {
+  background: var(--blanco);
+  color: var(--oscuro);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   ANIMACIÓN DE CONFETI EN PÁGINAS SECUNDARIAS
+   ============================================================ */
+.confeti-contenedor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.confeti {
+  position: absolute;
+  top: -15px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  opacity: 0.8;
+  animation: caerConfeti linear infinite;
+}
+
+@keyframes caerConfeti {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+/* ============================================================
+   CONTENIDO, GALERÍA DE IMÁGENES Y VIDEOS
+   ============================================================ */
+.bloque-texto,
+.bloque-galeria,
+.bloque-videos {
+  background: #f3e8ff;
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--sombra);
+  position: relative;
+  z-index: 2;
+}
+
+.bloque-texto h2,
+.bloque-galeria h2,
+.bloque-videos h2 {
+  color: var(--morado);
+  margin-bottom: 1rem;
+}
+
+.lista-pasos {
+  padding-left: 1.5rem;
+}
+
+.lista-pasos li {
+  margin-bottom: 0.6rem;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.galeria-grid img {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.galeria-grid img:hover {
+  transform: scale(1.04);
+  box-shadow: var(--sombra);
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.video-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  color: var(--rosa);
+}
+
+.video-card video,
+.video-card iframe {
+  width: 100%;
+  height: 270px;
+  border-radius: 14px;
+  background: #000;
+}
+
+.retornos-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   MODAL DE FORMULARIO DE CONTACTO
+   ============================================================ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal.abierto {
+  display: flex;
+}
+
+.modal-contenido {
+  background: var(--blanco);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 460px;
+  width: 100%;
+  position: relative;
+  box-shadow: var(--sombra);
+}
+
+.cerrar-modal {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--oscuro);
+}
+
+#form-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+#form-contacto input,
+#form-contacto textarea {
+  padding: 0.7rem;
+  border: 2px solid #e5d4f7;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.mensaje-exito {
+  margin-top: 1rem;
+  color: #06a77d;
+  font-weight: 600;
+}
+
+/* ============================================================
+   PIE DE PÁGINA
+   ============================================================ */
+.footer {
+  background: var(--oscuro);
+  color: var(--blanco);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.footer a {
+  color: #ff99c8;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
